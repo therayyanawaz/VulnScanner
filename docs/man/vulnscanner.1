@@ -109,10 +109,10 @@ Pipfile.lock, requirements.txt
 Key options:
 .TP
 .B --format {table,json,csv,markdown,sarif}
-Select output format.
+Select output format. By default the report is written to stdout; diagnostics go to stderr.
 .TP
 .B --output FILE
-Write rendered report to file.
+Write the report to FILE instead of stdout.
 .TP
 .B --top N
 Limit detailed rows in table/markdown output.

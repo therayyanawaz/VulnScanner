@@ -307,7 +307,7 @@ def scan_deps(
             json.dumps(result.as_dict(), indent=2) + "\n",
             encoding="utf-8",
         )
-        click.echo(f"🗂️ Baseline saved to {save_baseline_path}")
+        click.echo(f"🗂️ Baseline saved to {save_baseline_path}", err=True)
 
     rendered = _render_scan_result(
         rendered_result,
@@ -319,18 +319,20 @@ def scan_deps(
     if output_path:
         output_path.parent.mkdir(parents=True, exist_ok=True)
         output_path.write_text(rendered + "\n", encoding="utf-8")
-        click.echo(f"📝 Report written to {output_path}")
+        click.echo(f"📝 Report written to {output_path}", err=True)
     else:
         click.echo(rendered)
 
     if baseline_new_count is not None and baseline_total_count is not None:
         click.echo(
-            f"Baseline comparison: {baseline_new_count} new / {baseline_total_count} current findings"
+            f"Baseline comparison: {baseline_new_count} new / {baseline_total_count} current findings",
+            err=True,
         )
 
     if no_network and result.cache_misses > 0:
         click.echo(
-            "⚠️ Cache-only mode skipped live OSV lookups for " f"{result.cache_misses} dependencies"
+            "⚠️ Cache-only mode skipped live OSV lookups for " f"{result.cache_misses} dependencies",
+            err=True,
         )
 
     fail_on, fail_on_kev, fail_on_epss = _resolve_scan_policy(
