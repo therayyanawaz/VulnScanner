@@ -323,6 +323,14 @@ vulnscanner scan-deps package-lock.json --baseline reports/prev.json --fail-on h
 - `markdown`: PR-ready report output
 - `sarif`: GitHub code scanning / security tooling
 
+`scan-deps` writes only the report to stdout. Baseline notices, cache warnings and policy errors go to stderr, so redirecting stdout produces a parseable file:
+
+```sh
+vulnscanner scan-deps requirements.txt --format json --no-network --strict-cache > deps.json
+```
+
+An incomplete offline cache still returns exit code 11 when it is the only failing gate. Keep that exit status when consuming the report: zero findings do not mean every dependency was checked.
+
 ---
 
 ## 🔢 Exit Codes
